@@ -1,0 +1,1107 @@
+.pageContainer {
+  display: flex;
+  min-height: 100vh;
+  background: #ffffff;
+  width: 100%;
+  color: #333;
+}
+
+.mainContent {
+  flex: 1;
+  height: 100vh;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  background: #f8f9fa;
+}
+
+.container {
+  max-width: 1800px;
+  margin: 0 auto;
+  width: 100%;
+  overflow: visible;
+  padding-bottom: 2rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Header */
+.header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #2d3748;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.headerInfo {
+  text-align: right;
+}
+
+.date {
+  font-size: 1.1rem;
+  color: #718096;
+  font-weight: 500;
+}
+
+/* Estadísticas */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+.statCard {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  min-width: 0; /* Permite que las cards se compriman */
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.statCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.statIcon {
+  font-size: 2rem;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+  border-radius: 12px;
+  color: white;
+  flex-shrink: 0; /* Evita que el icono se comprima */
+}
+
+.statInfo {
+  flex: 1;
+  min-width: 0; /* Permite que el texto se comprima */
+}
+
+.statValue {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #2d3748;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.statLabel {
+  font-size: 0.8rem;
+  color: #718096;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap; /* Evita que el texto se rompa */
+}
+
+/* Urgencias */
+.urgenciasGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.urgenciaCard {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.urgenciaCard:hover {
+  transform: translateY(-2px);
+}
+
+.urgenciaAlta {
+  border-color: #e53e3e;
+  background: linear-gradient(135deg, rgba(229, 62, 62, 0.1) 0%, rgba(245, 101, 101, 0.1) 100%);
+}
+
+.urgenciaMedia {
+  border-color: #dd6b20;
+  background: linear-gradient(135deg, rgba(221, 107, 32, 0.1) 0%, rgba(237, 137, 54, 0.1) 100%);
+}
+
+.urgenciaBaja {
+  border-color: #38a169;
+  background: linear-gradient(135deg, rgba(56, 161, 105, 0.1) 0%, rgba(72, 187, 120, 0.1) 100%);
+}
+
+.urgenciaIcon {
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.urgenciaAlta .urgenciaIcon {
+  background: #e53e3e;
+  color: white;
+}
+
+.urgenciaMedia .urgenciaIcon {
+  background: #dd6b20;
+  color: white;
+}
+
+.urgenciaBaja .urgenciaIcon {
+  background: #38a169;
+  color: white;
+}
+
+.urgenciaInfo {
+  flex: 1;
+}
+
+.urgenciaValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  line-height: 1;
+}
+
+.urgenciaLabel {
+  font-size: 0.8rem;
+  color: #718096;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Cards */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.cardHeader {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f7fafc;
+}
+
+.cardHeader h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cardHeader p {
+  color: #718096;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Búsqueda */
+.searchForm {
+  position: relative;
+}
+
+.searchInputGroup {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: #f7fafc;
+  color: #2d3748;
+  transition: all 0.3s ease;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #2193b0;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(33, 147, 176, 0.1);
+}
+
+.searchButton {
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.searchButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(33, 147, 176, 0.3);
+}
+
+.searchButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Resultados de búsqueda */
+.searchResults {
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 0.5rem;
+}
+
+.searchResult {
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f7fafc;
+}
+
+.searchResult:hover {
+  background: #f7fafc;
+}
+
+.searchResult:last-child {
+  border-bottom: none;
+}
+
+.resultInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.resultInfo strong {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.resultDni {
+  color: #718096;
+  font-size: 0.9rem;
+}
+
+.resultEmail {
+  color: #2193b0;
+  font-size: 0.9rem;
+}
+
+.noResults {
+  padding: 2rem;
+  text-align: center;
+  color: #718096;
+}
+
+.newPatientButton {
+  background: linear-gradient(135deg, #38a169 0%, #48bb78 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.newPatientButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(56, 161, 105, 0.3);
+}
+
+/* Formulario nuevo paciente */
+.newPatientForm {
+  background: #f7fafc;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-top: 1.5rem;
+  border: 2px solid #e2e8f0;
+}
+
+.formHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.formHeader h4 {
+  margin: 0;
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.closeButton {
+  background: #e53e3e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.closeButton:hover {
+  background: #c53030;
+  transform: scale(1.1);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup label {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.formGroup input,
+.formGroup select {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+  color: #2d3748;
+  transition: all 0.3s ease;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+  outline: none;
+  border-color: #2193b0;
+  box-shadow: 0 0 0 3px rgba(33, 147, 176, 0.1);
+}
+
+/* Formulario de ingreso */
+.ingresoForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.formRow .formGroup:first-child {
+  grid-column: 1 / -1;
+}
+
+.formGroup textarea {
+  padding: 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: #f7fafc;
+  color: #2d3748;
+  resize: vertical;
+  min-height: 100px;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.formGroup textarea:focus {
+  outline: none;
+  border-color: #2193b0;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(33, 147, 176, 0.1);
+}
+
+.selectedPatient {
+  background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+  color: white;
+  padding: 1rem;
+  border-radius: 12px;
+  margin: 1rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.patientInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.patientLabel {
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.patientName {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.patientDni {
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+.autoStatusInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.infoIcon {
+  font-size: 1rem;
+}
+
+.infoText {
+  font-weight: 500;
+}
+
+/* Botones */
+.submitButton {
+  background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.submitButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(33, 147, 176, 0.3);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mensajes */
+.errorMessage {
+  background: #fed7d7;
+  color: #c53030;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #feb2b2;
+  font-weight: 500;
+  margin: 1rem 0;
+}
+
+.successMessage {
+  background: #c6f6d5;
+  color: #2f855a;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #9ae6b4;
+  font-weight: 500;
+  margin: 1rem 0;
+}
+
+/* Estados de carga y vacío */
+.loadingState,
+.emptyState,
+.searchLoading {
+  text-align: center;
+  padding: 2rem;
+  color: #718096;
+}
+
+.searchLoading {
+  padding: 1rem;
+  background: #f7fafc;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+
+.loadingSpinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #e2e8f0;
+  border-top: 3px solid #2193b0;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 0.5rem;
+}
+
+.searchLoading .loadingSpinner {
+  width: 20px;
+  height: 20px;
+  border-width: 2px;
+  margin-bottom: 0.25rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.emptyState h4 {
+  color: #2d3748;
+  margin: 0 0 0.5rem 0;
+  font-weight: 600;
+}
+
+.emptyState p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.searchLoading p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #2193b0;
+  font-weight: 500;
+}
+
+/* Tabla */
+.tableContainer {
+  overflow-x: auto;
+}
+
+.ingresosTable {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.ingresosTable th {
+  background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+  color: white;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ingresosTable td {
+  padding: 1rem;
+  border-bottom: 1px solid #f7fafc;
+  vertical-align: top;
+}
+
+.ingresosTable tbody tr:hover {
+  background: #f7fafc;
+}
+
+.ingresosTable tbody tr.finalizado {
+  opacity: 0.6;
+  background: #f7fafc;
+}
+
+/* Celdas de la tabla */
+.patientCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.patientCell strong {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.patientDni {
+  color: #718096;
+  font-size: 0.85rem;
+}
+
+.timeCell {
+  font-weight: 600;
+  color: #2193b0;
+  font-size: 0.9rem;
+}
+
+.motivoCell {
+  max-width: 200px;
+  word-wrap: break-word;
+  color: #4a5568;
+}
+
+.urgenciaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.urgenciaAlta {
+  background: #fed7d7;
+  color: #c53030;
+  border: 1px solid #feb2b2;
+}
+
+.urgenciaMedia {
+  background: #feebc8;
+  color: #dd6b20;
+  border: 1px solid #fbd38d;
+}
+
+.urgenciaBaja {
+  background: #c6f6d5;
+  color: #2f855a;
+  border: 1px solid #9ae6b4;
+}
+
+.medicoCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.medicoCell strong {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.especialidad {
+  color: #718096;
+  font-size: 0.85rem;
+}
+
+.noMedico {
+  color: #e53e3e;
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+.estadoSelect {
+  padding: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  font-size: 0.9rem;
+  min-width: 120px;
+}
+
+.estadoCell {
+  text-align: center;
+}
+
+.estadoBadge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  min-width: 100px;
+  color: white;
+}
+
+.estadoEnEspera {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.estadoEnAtencion {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.estadoAlta {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.estadoInternado {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.estadoCirugia {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.estadoTerapiaIntensiva {
+  background: linear-gradient(135deg, #ec4899, #db2777);
+}
+
+.estadoFallecido {
+  background: linear-gradient(135deg, #6b7280, #4b5563);
+}
+
+.finalizarButton {
+  background: #38a169;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.finalizarButton:hover {
+  background: #2f855a;
+  transform: scale(1.1);
+}
+
+.showMoreContainer {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.showMoreButton {
+  background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.showMoreButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(33, 147, 176, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mainContent {
+    margin-left: 0;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .header h1 {
+    font-size: 1.75rem;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .urgenciasGrid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .formRow {
+    flex-direction: column;
+  }
+
+  .searchInputGroup {
+    flex-direction: column;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ingresosTable {
+    font-size: 0.8rem;
+  }
+
+  .ingresosTable th,
+  .ingresosTable td {
+    padding: 0.5rem 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .header {
+    padding: 1rem;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .statCard {
+    padding: 1rem;
+  }
+
+  .statIcon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
+
+  .statValue {
+    font-size: 1.5rem;
+  }
+
+  .statLabel {
+    font-size: 0.7rem;
+  }
+}
+
+/* Media query específica para zoom */
+@media (max-width: 1200px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  
+  .urgenciasGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .urgenciasGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+} 
+
+/* Filtros del historial */
+.filtrosContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.filtrosGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.filterInput,
+.filterSelect {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #f7fafc;
+  color: #2d3748;
+  transition: all 0.3s ease;
+}
+
+.filterInput:focus,
+.filterSelect:focus {
+  outline: none;
+  border-color: #2193b0;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(33, 147, 176, 0.1);
+}
+
+.filtrosActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.limpiarButton {
+  background: linear-gradient(135deg, #e53e3e 0%, #fc8181 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.limpiarButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(229, 62, 62, 0.3);
+}
+
+.resultadosCount {
+  color: #2193b0;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Badges y estados */
+.estadoBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: #f7fafc;
+  color: #4a5568;
+  border: 1px solid #e2e8f0;
+}
+
+.finalizadoBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.finalizadoSi {
+  background: #c6f6d5;
+  color: #2f855a;
+  border: 1px solid #9ae6b4;
+}
+
+.finalizadoNo {
+  background: #fed7d7;
+  color: #c53030;
+  border: 1px solid #feb2b2;
+}
+
+.timeHour {
+  color: #2193b0;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Responsive para filtros */
+@media (max-width: 768px) {
+  .filtrosGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .filtrosActions {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  
+  .limpiarButton {
+    width: 100%;
+  }
+} 

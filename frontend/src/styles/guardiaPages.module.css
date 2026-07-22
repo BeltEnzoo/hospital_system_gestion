@@ -1,0 +1,593 @@
+/**
+ * Estilos complementarios — módulo Guardia
+ * Layout base: appLayout.module.css + componentes ui/
+ */
+
+/* Urgencias — tarjetas resumen */
+.urgenciasGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.urgenciaCard {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border: 2px solid transparent;
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.urgenciaCard:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.urgenciaCard.urgenciaAlta {
+  border-color: var(--color-error);
+  background: var(--color-error-bg);
+}
+
+.urgenciaCard.urgenciaMedia {
+  border-color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.urgenciaCard.urgenciaBaja {
+  border-color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+.urgenciaIcon {
+  font-size: 1.25rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.urgenciaCard.urgenciaAlta .urgenciaIcon {
+  background: var(--color-error);
+  color: var(--color-text-inverse);
+}
+
+.urgenciaCard.urgenciaMedia .urgenciaIcon {
+  background: var(--color-warning);
+  color: var(--color-text-inverse);
+}
+
+.urgenciaCard.urgenciaBaja .urgenciaIcon {
+  background: var(--color-success);
+  color: var(--color-text-inverse);
+}
+
+.urgenciaInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.urgenciaValue {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.urgenciaLabel {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: var(--space-1);
+}
+
+/* Búsqueda de paciente */
+.searchForm {
+  position: relative;
+}
+
+.searchInputGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px var(--color-primary-100);
+}
+
+.searchResults {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  max-height: 280px;
+  overflow-y: auto;
+  margin-top: var(--space-2);
+}
+
+.searchResult {
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.searchResult:hover {
+  background: var(--color-primary-50);
+}
+
+.searchResult:last-child {
+  border-bottom: none;
+}
+
+.resultInfo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.resultInfo strong {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.resultDni {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.resultEmail {
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+}
+
+.noResults {
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.newPatientForm {
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  margin-top: var(--space-4);
+  border: 1px solid var(--color-border);
+}
+
+.formHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.formHeader h4 {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+}
+
+.closeBtn {
+  background: var(--color-error);
+  color: var(--color-text-inverse);
+  border: none;
+  border-radius: var(--radius-md);
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast);
+}
+
+.closeBtn:hover {
+  background: #c53030;
+}
+
+.ingresoForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.formRowFull {
+  grid-column: 1 / -1;
+}
+
+.selectedPatient {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.patientInfo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.patientLabel {
+  font-weight: var(--font-weight-medium);
+  opacity: 0.9;
+}
+
+.patientName {
+  font-weight: var(--font-weight-bold);
+}
+
+.patientDni {
+  opacity: 0.85;
+  font-size: var(--font-size-sm);
+}
+
+.autoStatusInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(255, 255, 255, 0.15);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+/* Tabla de ingresos */
+.patientCell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.patientCell strong {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.cellDni {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.timeCell {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+}
+
+.timeHour {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+}
+
+.finalizadoBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.finalizadoSi {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.finalizadoNo {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.motivoCell {
+  max-width: 220px;
+  word-wrap: break-word;
+  color: var(--color-text-secondary);
+}
+
+.medicoCell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.medicoCell strong {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.especialidad {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.noMedico {
+  color: var(--color-error);
+  font-style: italic;
+  font-size: var(--font-size-sm);
+}
+
+.urgenciaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.urgenciaBadge.urgenciaAlta {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid #fecaca;
+}
+
+.urgenciaBadge.urgenciaMedia {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid #fde68a;
+}
+
+.urgenciaBadge.urgenciaBaja {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid #a7f3d0;
+}
+
+.estadoBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-inverse);
+}
+
+.estadoEnEspera { background: #d97706; }
+.estadoEnAtencion { background: var(--color-primary); }
+.estadoAlta { background: var(--color-success); }
+.estadoInternado { background: #7c3aed; }
+.estadoCirugia { background: var(--color-error); }
+.estadoTerapiaIntensiva { background: #db2777; }
+.estadoFallecido { background: #4b5563; }
+
+.rowFinalizado {
+  opacity: 0.65;
+  background: var(--color-bg);
+}
+
+.showMoreContainer {
+  text-align: center;
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Camas de observación */
+.camasGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.camaCard {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  transition: box-shadow var(--transition-base);
+}
+
+.camaCard:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.camaCard h3 {
+  margin: 0 0 var(--space-3) 0;
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.camaCard.libre {
+  border-left-color: var(--color-success);
+}
+
+.camaCard.ocupada {
+  border-left-color: var(--color-warning);
+}
+
+.camaLibre {
+  text-align: center;
+}
+
+.camaLibre p {
+  color: var(--color-success);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-3);
+}
+
+.camaOcupada p {
+  margin: var(--space-1) 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.camaOcupada strong {
+  color: var(--color-text);
+}
+
+.pacientesSection {
+  margin-top: var(--space-6);
+}
+
+.pacientesList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pacienteCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.pacienteCard h4 {
+  margin: 0 0 var(--space-2) 0;
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+}
+
+.pacienteCard p {
+  margin: var(--space-1) 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.pacienteItem {
+  position: relative;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.pacienteItem:hover {
+  border-color: var(--color-primary-300);
+  background: var(--color-primary-50);
+}
+
+.pacienteItemSelected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-50);
+}
+
+.pacienteItemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.pacienteItemInfo strong {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.pacienteItemInfo span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.checkIcon {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--space-4);
+}
+
+.modalPanel {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
+}
+
+.modalPanel h3 {
+  margin: 0 0 var(--space-4) 0;
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}

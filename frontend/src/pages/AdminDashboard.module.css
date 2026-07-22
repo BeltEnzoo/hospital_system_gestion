@@ -1,0 +1,199 @@
+/* Estilos independientes para AdminDashboard */
+
+.adminDashboard {
+  min-height: 100vh;
+  width: 100vw;
+  background: #fff;
+  display: flex;
+}
+
+.mainAdmin {
+  flex: 1;
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.turnosFull {
+  background: #fff;
+  border-radius: var(--border-radius, 18px);
+  box-shadow: var(--box-shadow-card, 0 6px 32px #6c63ff22);
+  width: auto;
+  max-width: 520px;
+  min-width: 260px;
+  margin: 0 auto;
+  padding: 2.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #6c63ff 60%, #48b1f7 100%);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px #0001;
+  user-select: none;
+  margin-bottom: 0;
+}
+
+.saludo {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-text, #222);
+  text-align: center;
+  margin: 0;
+  letter-spacing: -1px;
+  text-shadow: 1px 2px 8px #e0e7ff;
+}
+
+.subheader {
+  font-size: 1.1rem;
+  color: #666;
+  margin-top: 0.2rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.fechaHoy {
+  font-size: 1rem;
+  color: #888;
+}
+
+/* --- Tarjeta de aprobación de usuarios --- */
+.aprobacionCard {
+  background: #f8f9ff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px #6c63ff11;
+  padding: 1.5rem 1.2rem;
+  margin-bottom: 1.5rem;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 1.08rem;
+  color: #222;
+  border: 1.5px solid #e0e7ff;
+  transition: box-shadow 0.2s, border 0.2s;
+}
+
+.aprobacionCard b {
+  font-weight: 700;
+  color: #222;
+}
+
+.aprobacionCard .acciones {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.btnAprobar {
+  background: #22c55e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  box-shadow: 0 2px 8px #22c55e22;
+}
+.btnAprobar:hover {
+  background: #16a34a;
+}
+
+.btnRechazar {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  box-shadow: 0 2px 8px #ef444422;
+}
+.btnRechazar:hover {
+  background: #b91c1c;
+}
+
+@media (max-width: 700px) {
+  .adminDashboard {
+    display: block;
+  }
+  .mainAdmin {
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+  }
+  .turnosFull {
+    width: 100%;
+    max-width: 400px;
+    min-width: 0;
+    padding: 1.2rem 0.5rem;
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+  .saludo {
+    font-size: 1.1rem;
+  }
+  .subheader {
+    font-size: 0.98rem;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .aprobacionCard {
+    padding: 1.1rem 0.5rem;
+    max-width: 98vw;
+    font-size: 0.98rem;
+  }
+  .aprobacionCard .acciones {
+    flex-direction: column;
+    gap: 0.7rem;
+    width: 100%;
+  }
+  .btnAprobar, .btnRechazar {
+    width: 100%;
+    padding: 0.7rem 0;
+    font-size: 1rem;
+  }
+} 

@@ -1,0 +1,419 @@
+body, html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.dashboard {
+  min-height: 100vh;
+  height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+  background: var(--color-bg);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-family);
+  color: black;
+  padding: 50px;
+}
+
+.header {
+  width: 100%;
+  gap: 1rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 10px 0px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.header h1 {
+  color: var(--color-text);
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.header button {
+  align-self: center;
+  padding: 0.7rem 1.5rem;
+  background-color: var(--color-error);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(220,53,69,0.08);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.header button:hover {
+  background-color: #b71c1c;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+  width: 100%;
+  margin-top: 0;
+}
+
+.turnos, .solicitarTurno {
+  background: var(--color-card-bg);
+  padding: 2rem 2.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-card);
+  min-width: 300px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.turnos:hover, .solicitarTurno:hover {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.turnosList {
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.turnoCard {
+  background: #f1f5f9;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--color-primary);
+  box-shadow: 0 2px 8px var(--color-primary)11;
+  transition: box-shadow 0.2s;
+}
+
+.turnoCard p {
+  margin: 0.5rem 0;
+  color: var(--color-text);
+}
+
+.solicitarBtn {
+  width: 100%;
+  padding: 1rem;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  box-shadow: 0 2px 8px var(--color-primary)11;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.solicitarBtn:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.saludo {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: center;
+  flex: 1;
+  margin: 0;
+  letter-spacing: -1px;
+  text-shadow: 1px 2px 8px #e0e7ff;
+}
+
+.cardTitle {
+  color: var(--color-text);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.noTurnosMsg {
+  color: #888;
+  text-align: center;
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+.cancelarBtn {
+  margin-top: 0;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.97rem;
+  font-weight: 600;
+  background: var(--color-error);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 4px #0001;
+  min-width: 90px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cancelarBtn:disabled {
+  background: #e5e7eb;
+  color: #aaa;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.verTodosBtn {
+  background: var(--color-text);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 10px 22px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 1rem;
+}
+.verTodosBtn:hover {
+  background: var(--color-primary-dark);
+}
+
+.tablaDonantes {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-card);
+  overflow: hidden;
+  margin: 0 auto;
+  font-size: 1rem;
+}
+
+.tablaDonantes th {
+  background: #f8f9ff;
+  color: var(--color-text);
+  font-weight: bold;
+  padding: 0.85rem 0.6rem;
+  text-align: left;
+  font-size: 1.05rem;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.tablaDonantes td {
+  padding: 0.7rem 0.6rem;
+  border-bottom: 1px solid #ececec;
+  border-right: 1px solid #f3f3f3;
+  color: #222;
+  background: #fff;
+}
+
+.tablaDonantes tr:last-child td {
+  border-bottom: none;
+}
+
+.tablaDonantes tr:hover {
+  background: #f4f6fb;
+  transition: background 0.2s;
+}
+
+.tablaDonantes td:last-child, .tablaDonantes th:last-child {
+  border-right: none;
+}
+
+.turnosFull {
+  background: var(--color-card-bg);
+  padding: 2.5rem 2.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-card);
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.solicitarBtnHeader {
+  background: var(--color-success) !important;
+  color: #fff !important;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 0.7rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--color-success)11;
+  transition: background 0.2s, transform 0.2s;
+}
+.solicitarBtnHeader:hover {
+  background: #2e7d32 !important;
+  transform: translateY(-2px) scale(1.04);
+}
+
+.subheader {
+  font-size: 1.1rem;
+  color: #666;
+  margin-top: 0.2rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+.fechaHoy {
+  font-size: 1rem;
+  color: #888;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #6c63ff 60%, #48b1f7 100%);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px #0001;
+  user-select: none;
+}
+
+.footer {
+  width: 100%;
+  text-align: center;
+  padding: 18px 0 10px 0;
+  color: #888;
+  font-size: 1.05rem;
+  background: transparent;
+  margin-top: 40px;
+  border-top: 1.5px solid #f0f0f0;
+  letter-spacing: 0.2px;
+}
+
+.footerLink {
+  color: #6c63ff;
+  margin-left: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.footerLink:hover {
+  color: #48b1f7;
+  text-decoration: underline;
+}
+
+.turnoCardMobile {
+  background: #f8fafc;
+  border-radius: 12px;
+  box-shadow: none;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 0.5rem;
+  border-left: 4px solid var(--color-primary, #6c63ff);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 1.05rem;
+  word-break: break-word;
+  white-space: normal;
+}
+
+@media (max-width: 900px) {
+  .main {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .turnos, .solicitarTurno {
+    min-width: 220px;
+    width: 100%;
+    max-width: 100vw;
+  }
+  .turnosFull {
+    max-width: 100vw;
+    padding: 1.2rem 0.7rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding: 8px;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100vw;
+  }
+  .header {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 100px;
+  }
+  .header-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .header button,
+  .solicitarBtnHeader,
+  .verTodosBtn {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border-radius: 14px;
+  }
+  .saludo {
+    font-size: 1.2rem;
+  }
+  .avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+  .tablaDonantes {
+    font-size: 0.95rem;
+    overflow-x: auto;
+    display: block;
+  }
+  .tablaDonantes th, .tablaDonantes td {
+    white-space: nowrap;
+  }
+  .turnosFull {
+    max-width: 98vw;
+    padding: 1.2rem 0.5rem;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+  .subheader {
+    font-size: 0.98rem;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  main {
+    padding-top: 32px !important;
+  }
+  /* Si el sidebar tiene una clase específica, por ejemplo .sidebarAdmin, puedes agregar:
+  .sidebarAdmin {
+    width: 70px !important;
+    min-width: 70px !important;
+  }
+  */
+} 

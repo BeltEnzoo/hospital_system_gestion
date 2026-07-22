@@ -1,0 +1,65 @@
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url('/img/fondo_portal_2.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(3px) brightness(1.1);
+  z-index: -1;
+}
+
+.paper {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem 1.2rem;
+  max-width: 370px;
+  width: 100%;
+  text-align: center;
+  background: rgba(255,255,255,0.97);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.formulario {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .background {
+    align-items: flex-start;
+    padding-top: 30px;
+  }
+  .paper {
+    max-width: 98vw;
+    min-height: unset;
+    padding: 1rem 0.3rem;
+    border-radius: 0.7rem;
+    max-height: 98vh;
+  }
+} 

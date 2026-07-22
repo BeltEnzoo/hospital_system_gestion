@@ -1,0 +1,49 @@
+# Dependencias (se reinstalan con npm install)
+node_modules/
+**/node_modules/
+
+# Builds
+frontend/dist/
+frontend/dist-ssr/
+*.local
+
+# Secretos y entorno local — NUNCA subir
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Backups de base de datos (usar USB; no GitHub)
+backups/
+*.dump
+*.sql.bak
+*.backup
+
+# Archivos subidos / ECG (pueden ser pesados o sensibles)
+backend/uploads/*
+!backend/uploads/.gitignore
+backend/ecg/*
+!backend/ecg/.gitkeep
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Cobertura / cache
+coverage/
+.cache/

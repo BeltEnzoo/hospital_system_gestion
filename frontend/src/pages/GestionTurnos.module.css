@@ -1,0 +1,253 @@
+.container {
+  display: flex;
+  min-height: 100%;
+  background: #f4f6fb;
+  width: auto;
+  overflow-x: hidden;
+}
+.main {
+  flex: 1;
+  width: auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card {
+  width: auto;
+  background: #fff;
+  border-radius: 18px;
+  padding: 32px 30px;
+  min-height: 300px;
+}
+.title {
+  color: #6c63ff;
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-align: center;
+}
+.filtros {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-bottom: 24px;
+}
+.filtrosCampos {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.filtrosBotones {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: flex-end;
+}
+.filtroItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 160px;
+}
+.filtroLabel {
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 2px;
+  min-width: unset;
+}
+.input, .select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 1rem;
+  min-width: 120px;
+  height: 44px;
+  box-sizing: border-box;
+  vertical-align: middle;
+  width: 100%;
+}
+.btnFiltrar {
+  background: linear-gradient(90deg, #6c63ff 0%, #7c7bff 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 28px;
+  font-weight: 700;
+  font-size: 1.08rem;
+  box-shadow: 0 2px 8px #6c63ff22;
+  cursor: pointer;
+  height: 44px;
+  align-self: center;
+  transition: background 0.18s;
+}
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.01rem;
+  color: #222;
+}
+.tabla thead tr {
+  background: #f4f6fb;
+  color: #222;
+}
+.tabla th {
+  padding: 8px;
+  border-radius: 8px;
+  color: #222;
+}
+.tabla td {
+  padding: 8px;
+  color: #222;
+}
+.tabla tr {
+  border-bottom: 1px solid #f0f0f0;
+}
+.mensaje {
+  text-align: center;
+  color: #888;
+}
+.error {
+  color: #e11d48;
+  text-align: center;
+}
+.btnImprimir {
+  background: #4b5563;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+.btnImprimir:hover {
+  background: #374151;
+}
+@media (max-width: 900px) {
+  .filtros {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .filtrosCampos {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .filtroItem {
+    min-width: unset;
+    width: 100%;
+  }
+}
+@media (max-width: 700px) {
+  .card {
+    background-color: #fff;
+    width: 100%;
+    padding: 90rem 0.5rem 1.2rem 0.5rem;
+    max-width: 100vw;
+    min-width: 0;
+    margin: 0 auto;
+    box-sizing: border-box;
+    color: black;
+  }
+  .title {
+    margin-top: 3.5rem; /* Solo el título baja, no todo el contenido */
+  }
+  .filtros, .filtrosCampos, .filtrosBotones, .filtroItem {
+    width: 100%;
+  }
+  .btnFiltrar, .btnImprimir {
+    width: 100%;
+  }
+  .tabla {
+    display: none;
+  }
+  .turnosMobileList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: auto;
+    margin-top: 0;
+  }
+  .turnoMobileCard {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #6c63ff11;
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 1.05rem;
+    border-left: 4px solid #6c63ff;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .turnoMobileAcciones {
+    display: flex;
+    flex-direction: row;
+    gap: 0.2rem;
+    margin-top: 1rem;
+    width: 100%;
+  }
+  .btnAsistioMobile {
+    background: #22c55e;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+  }
+  .btnAsistioMobile:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .btnAusenteMobile {
+    background: #f59e42;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+  }
+  .btnAusenteMobile:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .btnCancelarMobile {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+  }
+  .btnCancelarMobile:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .btnAsistioMobile, .btnAusenteMobile, .btnCancelarMobile {
+    font-size: 0.8rem;
+    padding: 5px;
+    margin: 0 auto;
+    border-radius: 6px;
+  }
+} 

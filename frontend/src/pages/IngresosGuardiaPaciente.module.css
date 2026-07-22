@@ -1,0 +1,447 @@
+/* Container principal */
+.container {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  gap: 24px;
+}
+
+.headerContent {
+  flex: 1;
+}
+
+.title {
+  color: var(--color-primary);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.titleIcon {
+  font-size: 1.5rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.subtitle {
+  color: #666;
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Estadísticas */
+.stats {
+  display: flex;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(108, 99, 255, 0.08);
+  border: 1px solid #e1e5e9;
+  min-width: 80px;
+}
+
+.statNumber {
+  color: var(--color-primary);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.statLabel {
+  color: #666;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Sección de ingresos */
+.ingresosSection {
+  margin-top: 32px;
+}
+
+/* Grid de ingresos */
+.ingresosGrid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+}
+
+/* Cards de ingreso */
+.ingresoCard {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(108, 99, 255, 0.08);
+  border: 1px solid #e1e5e9;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.ingresoCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.ingresoCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(108, 99, 255, 0.15);
+}
+
+.ingresoCard:hover::before {
+  transform: scaleX(1);
+}
+
+.ingresoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 24px 16px 24px;
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+  border-bottom: 1px solid #e1e5e9;
+  gap: 16px;
+}
+
+.ingresoDate {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dateIcon {
+  font-size: 1.2rem;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.dateValue {
+  color: #333;
+  font-size: 1rem;
+  font-weight: 600;
+  display: block;
+}
+
+.timeAgo {
+  color: #666;
+  font-size: 0.85rem;
+  font-style: italic;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Contenedor de badges */
+.badgesContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Badges de urgencia y estado */
+.urgenciaBadge, .estadoBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 16px;
+  border: 2px solid;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.badgeIcon {
+  font-size: 0.9rem;
+}
+
+.badgeLabel {
+  font-size: 0.75rem;
+}
+
+/* Contenido del ingreso */
+.ingresoContent {
+  padding: 20px 24px;
+}
+
+.ingresoSection {
+  margin-bottom: 20px;
+}
+
+.ingresoSection:last-child {
+  margin-bottom: 0;
+}
+
+.sectionTitle {
+  color: #333;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sectionIcon {
+  font-size: 1rem;
+}
+
+.sectionContent {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+  padding: 12px 16px;
+  background: #f8f9ff;
+  border-radius: 8px;
+  border-left: 4px solid var(--color-primary);
+}
+
+/* Detalles del ingreso */
+.ingresoDetails {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  background: #f8f9ff;
+  border-radius: 8px;
+  border: 1px solid #e1e5e9;
+}
+
+.detailItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.detailItem:last-child {
+  border-bottom: none;
+}
+
+.detailLabel {
+  color: #666;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  min-width: 120px;
+}
+
+.detailValue {
+  color: #333;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: right;
+  flex: 1;
+}
+
+/* Estados vacíos */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 60px 20px;
+  text-align: center;
+  color: #666;
+}
+
+.emptyIcon {
+  font-size: 4rem;
+  opacity: 0.6;
+}
+
+.emptyState h3 {
+  color: #333;
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.emptyState p {
+  color: #666;
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Estados de carga y error */
+.loadingContainer, .errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e1e5e9;
+  border-top: 3px solid var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.errorIcon {
+  font-size: 3rem;
+  opacity: 0.6;
+}
+
+.errorContainer {
+  color: #dc3545;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  
+  .stats {
+    justify-content: center;
+  }
+  
+  .ingresosGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .ingresoHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .badgesContainer {
+    flex-direction: row;
+    gap: 8px;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  .title {
+    font-size: 1.6rem;
+  }
+  
+  .ingresoHeader, .ingresoContent {
+    padding: 16px 20px;
+  }
+  
+  .detailItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .detailLabel {
+    min-width: auto;
+  }
+  
+  .detailValue {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.4rem;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .subtitle {
+    font-size: 0.9rem;
+  }
+  
+  .stats {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .statItem {
+    flex-direction: row;
+    justify-content: space-between;
+    min-width: auto;
+  }
+  
+  .ingresoHeader, .ingresoContent {
+    padding: 12px 16px;
+  }
+  
+  .dateIcon {
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+  }
+  
+  .badgesContainer {
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .urgenciaBadge, .estadoBadge {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
+  
+  .emptyState {
+    padding: 40px 16px;
+  }
+  
+  .emptyIcon {
+    font-size: 3rem;
+  }
+} 

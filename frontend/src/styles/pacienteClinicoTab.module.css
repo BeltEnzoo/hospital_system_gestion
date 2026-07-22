@@ -1,0 +1,1012 @@
+/**
+ * Estilos compartidos — pestañas de Historia Clínica del paciente
+ * (Consultas, Internaciones, Alergias, Laboratorio, ECG, etc.)
+ */
+
+.container {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}
+
+/* --- Cabecera de pestaña --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-6);
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.headerContent {
+  flex: 1;
+  min-width: 200px;
+}
+
+.title {
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 var(--space-1) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.titleIcon {
+  font-size: 1.25rem;
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.addButton,
+.newOrderButton,
+.emptyActionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.addButton:hover,
+.newOrderButton:hover,
+.emptyActionButton:hover {
+  background: var(--color-primary-dark);
+}
+
+.stats {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.statItem {
+  text-align: center;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  min-width: 64px;
+}
+
+.statNumber {
+  display: block;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+.statLabel {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* --- Formularios --- */
+.formContainer,
+.formSection {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-6);
+  overflow: hidden;
+}
+
+.formHeader {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.formHeader h4 {
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.formHeader p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.form {
+  padding: var(--space-5);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.formGroup label,
+.label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.textarea,
+.input {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.textarea:focus,
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px var(--color-primary-100);
+}
+
+.formActions {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.cancelButton {
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: var(--color-bg);
+}
+
+.submitButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.buttonSpinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: pctSpin 0.8s linear infinite;
+}
+
+@keyframes pctSpin {
+  to { transform: rotate(360deg); }
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: var(--space-1);
+}
+
+.errorMessage {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-error-bg);
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-md);
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-3);
+}
+
+.successMessage {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-success-bg);
+  border: 1px solid #a7f3d0;
+  border-radius: var(--radius-md);
+  color: var(--color-success);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-3);
+}
+
+.mensaje {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  border: 1px solid var(--color-border);
+  background: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+.actionsSection {
+  margin-bottom: var(--space-4);
+}
+
+/* --- Listado / sección --- */
+.listSection,
+.consultasSection,
+.internacionesSection,
+.alergiasSection,
+.ecgsSection,
+.cirugiasSection,
+.ingresosSection,
+.ordenesSection {
+  margin-top: var(--space-2);
+}
+
+.sectionHeader {
+  margin-bottom: var(--space-4);
+}
+
+.sectionHeader h4 {
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+}
+
+/* --- Grid de cards --- */
+.cardsGrid,
+.consultasGrid,
+.internacionesGrid,
+.alergiasGrid,
+.ecgsGrid,
+.cirugiasGrid,
+.ingresosGrid,
+.ordenesGrid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+}
+
+/* --- Card de registro --- */
+.recordCard,
+.consultaCard,
+.internacionCard,
+.alergiaCard,
+.ecgCard,
+.cirugiaCard,
+.ingresoCard,
+.ordenCard {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.recordCard:hover,
+.consultaCard:hover,
+.internacionCard:hover,
+.alergiaCard:hover,
+.ecgCard:hover,
+.cirugiaCard:hover,
+.ingresoCard:hover,
+.ordenCard:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+}
+
+.recordCardHeader,
+.consultaHeader,
+.internacionHeader,
+.alergiaHeader,
+.ecgHeader,
+.cirugiaHeader,
+.ingresoHeader,
+.ordenHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.recordDate,
+.consultaDate,
+.internacionDate,
+.alergiaDate,
+.ecgDate,
+.cirugiaDate,
+.ingresoDate,
+.ordenDate {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.consultaProfesional,
+.ordenInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.dateIcon,
+.profesionalIcon,
+.alergiaIcon {
+  font-size: 1rem;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.dateValue,
+.profesionalName {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  display: block;
+}
+
+.timeAgo,
+.especialidad {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  display: block;
+  margin-top: 2px;
+}
+
+.capsInfo {
+  color: var(--color-warning);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  display: inline-block;
+  margin-top: var(--space-1);
+  background: var(--color-warning-bg);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid #fde68a;
+}
+
+.recordContent,
+.consultaContent,
+.internacionContent,
+.alergiaContent,
+.ecgContent,
+.cirugiaContent,
+.ingresoContent,
+.ordenContent {
+  padding: var(--space-4) var(--space-5);
+}
+
+.recordSection,
+.consultaSection,
+.internacionSection,
+.alergiaSection,
+.ecgSection,
+.cirugiaSection,
+.ingresoSection,
+.ordenSection {
+  margin-bottom: var(--space-4);
+}
+
+.recordSection:last-child,
+.consultaSection:last-child,
+.internacionSection:last-child,
+.alergiaSection:last-child {
+  margin-bottom: 0;
+}
+
+.sectionTitle {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 var(--space-2) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sectionIcon {
+  font-size: 1rem;
+}
+
+.sectionContent {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-primary);
+}
+
+.recordDetails,
+.internacionDetails,
+.alergiaDetails,
+.cirugiaDetails,
+.ingresoDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border);
+}
+
+.detailItem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.detailLabel {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.detailValue {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Badges */
+.estadoBadge,
+.urgenciaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border: 1px solid transparent;
+}
+
+.badgesContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-end;
+}
+
+.badgeIcon,
+.estadoIcon {
+  font-size: 0.875rem;
+}
+
+/* Acciones en card */
+.recordActions,
+.internacionActions,
+.ecgActions {
+  padding: var(--space-3) var(--space-5) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.detailsButton,
+.viewButton,
+.downloadButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  justify-content: center;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.detailsButton:hover,
+.viewButton:hover,
+.downloadButton:hover {
+  background: var(--color-primary-dark);
+}
+
+.buttonIcon {
+  font-size: 1rem;
+}
+
+/* Laboratorio — checkboxes */
+.analisisGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.checkboxItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.checkboxItem:hover {
+  border-color: var(--color-primary-500);
+}
+
+.checkbox {
+  accent-color: var(--color-primary);
+}
+
+.analisisList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.analisisTag {
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ECG — archivo */
+.fileInputContainer {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.fileInputContainer:hover {
+  border-color: var(--color-primary-500);
+}
+
+.fileInput {
+  display: none;
+}
+
+.fileInputDisplay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.fileHelp {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.ecgPreview,
+.imagePreview {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  margin-top: var(--space-3);
+}
+
+.checkboxLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.observaciones,
+.resultados,
+.medicoSolicitante {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.observaciones strong,
+.resultados strong,
+.medicoSolicitante strong {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.medicoNombre,
+.profesionalUsuario {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.ordenActions {
+  padding: var(--space-3) var(--space-5) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg);
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.cancelOrderButton {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid #fecaca;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.completedLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-success);
+  font-weight: var(--font-weight-medium);
+}
+
+.estadoLabel,
+.badgeLabel {
+  font-size: var(--font-size-xs);
+}
+
+.ecgInfo,
+.ecgFile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.fileTypeIcon {
+  font-size: 1.25rem;
+}
+
+.fileType {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.fileIcon {
+  font-size: 1.5rem;
+}
+
+.fileText {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.successIcon {
+  font-size: 1rem;
+}
+
+.ecgsGrid,
+.ecgGrid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+}
+
+/* Estados vacíos / carga */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-10);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.emptyIcon {
+  font-size: 2.5rem;
+  opacity: 0.7;
+}
+
+.emptyState h3 {
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+}
+
+.emptyState p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.loadingContainer,
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-10);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.loadingSpinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: pctSpin 0.8s linear infinite;
+}
+
+.errorContainer {
+  color: var(--color-error);
+}
+
+.errorIcon {
+  font-size: 2rem;
+}
+
+.select {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  width: 100%;
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px var(--color-primary-100);
+}
+
+/* Variantes de estado (sin estilos inline) */
+.estadoPendiente {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: #fde68a;
+}
+
+.estadoEnProceso {
+  background: var(--color-info-bg);
+  color: var(--color-info);
+  border-color: #bae6fd;
+}
+
+.estadoCompletada {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: #a7f3d0;
+}
+
+.estadoCancelada {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border-color: #fecaca;
+}
+
+.estadoDefault {
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}
+
+.estadoActiva {
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+  border-color: var(--color-primary-200);
+}
+
+.estadoProgramada {
+  background: var(--color-info-bg);
+  color: var(--color-info);
+  border-color: #bae6fd;
+}
+
+.estadoEnCurso {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: #fde68a;
+}
+
+.estadoAlta {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: #a7f3d0;
+}
+
+.estadoDerivado {
+  background: var(--color-primary-50);
+  color: #7c3aed;
+  border-color: #c4b5fd;
+}
+
+.estadoObservacion {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: #fed7aa;
+}
+
+.urgenciaCritico {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border-color: #fecaca;
+}
+
+.urgenciaUrgente {
+  background: var(--color-warning-bg);
+  color: #ea580c;
+  border-color: #fed7aa;
+}
+
+.urgenciaModerado {
+  background: #fefce8;
+  color: #ca8a04;
+  border-color: #fef08a;
+}
+
+.urgenciaLeve {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: #a7f3d0;
+}
+
+.mensajeError {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border-color: #fecaca;
+}
+
+.mensajeSuccess {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: #a7f3d0;
+}
+
+.viewLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.375rem 0.75rem;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  transition: background var(--transition-fast);
+}
+
+.viewLink:hover {
+  background: var(--color-primary-dark);
+}
+
+.resultadoBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border: 1px solid #a7f3d0;
+}
+
+.ordenTipo {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cardsGrid,
+  .consultasGrid,
+  .internacionesGrid,
+  .alergiasGrid,
+  .ecgsGrid,
+  .cirugiasGrid,
+  .ingresosGrid,
+  .ordenesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .recordCardHeader,
+  .consultaHeader,
+  .internacionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formActions {
+    flex-direction: column;
+  }
+
+  .addButton,
+  .newOrderButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

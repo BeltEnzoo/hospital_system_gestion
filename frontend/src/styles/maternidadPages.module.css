@@ -1,0 +1,166 @@
+/**
+ * Estilos complementarios — módulo Maternidad
+ * Layout base: appLayout.module.css + componentes ui/
+ */
+
+/* Tarjetas de parto / internación en listados */
+.partoCard {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.partoCard:last-child {
+  margin-bottom: 0;
+}
+
+.partoCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.partoCardHeader h3 {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.partoMeta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.partoMeta strong {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.accionesCell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+/* Formularios de registro (parto, RN, alta) */
+.formCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Búsqueda de madre / paciente */
+.searchContainer {
+  position: relative;
+  display: flex;
+  gap: var(--space-2);
+  align-items: stretch;
+}
+
+.searchContainer input {
+  flex: 1;
+}
+
+.btnLimpiar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.btnLimpiar:hover {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border-color: #fecaca;
+}
+
+.dropdown {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  max-height: 220px;
+  overflow-y: auto;
+  margin-top: var(--space-2);
+}
+
+.dropdownItem {
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  transition: background var(--transition-fast);
+}
+
+.dropdownItem:last-child {
+  border-bottom: none;
+}
+
+.dropdownItem:hover {
+  background: var(--color-primary-50);
+}
+
+.dropdownItem strong {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.selectedInfo {
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-primary-50);
+  border: 1px solid var(--color-primary-100);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.selectedInfo strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Tipo de parto (badges en tablas) */
+.tipoPartoVaginal {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.tipoPartoCesarea {
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+}
+
+.tipoPartoInstrumentado {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.tipoPartoDefault {
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+}

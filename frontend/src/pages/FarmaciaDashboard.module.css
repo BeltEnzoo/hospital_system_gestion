@@ -1,0 +1,318 @@
+/* Estilos para FarmaciaDashboard */
+
+* {
+  box-sizing: border-box;
+}
+
+.farmaciaDashboard {
+  min-height: 100vh;
+  width: 100%;
+  background: #fff;
+  display: flex;
+  overflow-x: hidden;
+}
+
+.mainFarmacia {
+  flex: 1;
+  min-height: 100vh;
+  width: calc(100vw - 280px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  margin-left: 280px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.dashboardCard {
+  background: #fff;
+  border-radius: var(--border-radius, 18px);
+  box-shadow: var(--box-shadow-card, 0 6px 32px #6c63ff22);
+  width: 100%;
+  max-width: 800px;
+  min-width: 300px;
+  margin: 0 auto;
+  padding: 2.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: box-shadow 0.2s, transform 0.2s;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.headerInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.headerInfo h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-text, #222);
+  margin: 0;
+  letter-spacing: -1px;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #6c63ff 60%, #48b1f7 100%);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px #0001;
+  user-select: none;
+}
+
+.userDetails h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text, #222);
+  margin: 0 0 0.2rem 0;
+}
+
+.date {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+/* Estadísticas */
+.statsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.statCard {
+  background: #f8f9ff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid #e0e7ff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px #6c63ff22;
+}
+
+.statIcon {
+  font-size: 2rem;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #6c63ff 0%, #7c7bff 100%);
+  border-radius: 12px;
+  color: white;
+}
+
+.statInfo h3 {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0 0 0.5rem 0;
+  font-weight: 600;
+}
+
+.statNumber {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #6c63ff;
+  margin: 0;
+}
+
+/* Acciones Rápidas */
+.actionsContainer {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.actionsContainer h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text, #222);
+  margin: 0 0 1.5rem 0;
+  text-align: center;
+}
+
+.actionButtons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+.actionButton {
+  background: linear-gradient(135deg, #6c63ff 0%, #7c7bff 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px #6c63ff22;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.actionButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px #6c63ff33;
+  background: linear-gradient(135deg, #5a52ff 0%, #6c63ff 100%);
+  color: #fff;
+}
+
+.buttonIcon {
+  font-size: 2rem;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.buttonContent h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.buttonContent p {
+  font-size: 0.9rem;
+  margin: 0;
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid #e0e7ff;
+  margin-top: auto;
+}
+
+.footer p {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .farmaciaDashboard {
+    width: 100%;
+    overflow-x: hidden;
+  }
+  
+  .mainFarmacia {
+    margin-left: 0;
+    padding: 10px;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .dashboardCard {
+    padding: 1.5rem 1rem;
+    max-width: 100%;
+    width: 100%;
+  }
+  
+  .headerInfo {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .headerInfo h1 {
+    font-size: 1.8rem;
+  }
+  
+  .statsContainer {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+    width: 100%;
+  }
+  
+  .statCard {
+    padding: 1rem;
+  }
+  
+  .statIcon {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+  }
+  
+  .statNumber {
+    font-size: 1.4rem;
+  }
+  
+  .actionButtons {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    width: 100%;
+  }
+  
+  .actionButton {
+    padding: 1rem;
+  }
+  
+  .buttonIcon {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .statsContainer {
+    grid-template-columns: 1fr;
+  }
+  
+  .userInfo {
+    flex-direction: column;
+    text-align: center;
+  }
+} 

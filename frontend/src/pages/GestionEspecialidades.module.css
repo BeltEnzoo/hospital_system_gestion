@@ -1,0 +1,228 @@
+.pageContainer {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f6fb;
+  width: 100%;
+}
+
+.mainContent {
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 4vw;
+  box-sizing: border-box;
+}
+
+.cardContainer {
+  width: 100%;
+  color: black;
+  max-width: 900px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 32px rgba(108, 99, 255, 0.13);
+  padding: 40px 6vw 32px 6vw;
+  margin: 0 auto;
+}
+
+.pageTitle {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #6c63ff;
+  font-weight: 700;
+}
+
+.loadingMessage,
+.errorMessage {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.errorMessage {
+  color: red;
+}
+
+.successMessage {
+  color: #28a745;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.formContainer {
+  margin-bottom: 24px;
+  background: #f9f9ff;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.07);
+  padding: 20px;
+}
+
+.formGroup {
+  margin-bottom: 15px;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+.formGroup input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 1em;
+}
+
+.formActions {
+  text-align: right;
+}
+
+.formActions button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.3s ease;
+}
+
+.formActions .addButton {
+  background-color: #6c63ff;
+  color: white;
+}
+
+.formActions .addButton:hover {
+  background-color: #524bbf;
+}
+
+.specialtyTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.07);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.specialtyTable th,
+.specialtyTable td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.specialtyTable th {
+  background-color: #f2f2f2;
+  color: #333;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.specialtyTable tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.editButton {
+  background-color: #ffc107;
+  color: #212529;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  margin-right: 8px;
+  cursor: pointer;
+  font-size: 0.95em;
+  transition: background-color 0.3s ease;
+}
+
+.editButton:hover {
+  background-color: #e0a800;
+}
+
+.deleteButton {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.95em;
+  transition: background-color 0.3s ease;
+}
+
+.deleteButton:hover {
+  background-color: #c82333;
+}
+
+.saveButton {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  margin-right: 8px;
+  cursor: pointer;
+  font-size: 0.95em;
+}
+
+.cancelButton {
+  background-color: #888;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.95em;
+}
+
+.inlineEditForm {
+  display: flex;
+  align-items: center;
+}
+
+.inlineEditInput {
+  margin-right: 8px;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1em;
+}
+
+.searchContainer {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.07);
+  padding: 18px 20px 12px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.searchContainer label {
+  font-weight: bold;
+  color: #555;
+  margin-bottom: 8px;
+  font-size: 1.05em;
+}
+
+.searchContainer input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  color: #212529;
+  border: 1.5px solid #bdbdbd;
+  border-radius: 4px;
+  font-size: 1em;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+  outline: none;
+  background: #f9f9ff;
+}
+
+.searchContainer input[type="text"]:focus {
+  border-color: #6c63ff;
+  background: #fff;
+} 

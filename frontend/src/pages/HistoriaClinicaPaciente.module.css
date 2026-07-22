@@ -1,0 +1,45 @@
+@import '../styles/medicoPages.module.css';
+
+.container {
+  composes: pageContainer from '../styles/medicoPages.module.css';
+}
+
+.main {
+  composes: mainContent from '../styles/medicoPages.module.css';
+}
+
+.card {
+  composes: pageCard from '../styles/medicoPages.module.css';
+}
+
+.title {
+  composes: pageTitle from '../styles/medicoPages.module.css';
+}
+
+.pacienteInfo {
+  composes: patientBanner from '../styles/medicoPages.module.css';
+}
+
+.patientName {
+  composes: patientName from '../styles/medicoPages.module.css';
+}
+
+.patientMeta {
+  composes: patientMeta from '../styles/medicoPages.module.css';
+}
+
+.tabs {
+  composes: tabs from '../styles/medicoPages.module.css';
+}
+
+.tabButton {
+  composes: tabButton from '../styles/medicoPages.module.css';
+}
+
+.active {
+  composes: tabButtonActive from '../styles/medicoPages.module.css';
+}
+
+.tabContent {
+  composes: tabContent from '../styles/medicoPages.module.css';
+}

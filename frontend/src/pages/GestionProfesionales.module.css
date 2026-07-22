@@ -1,0 +1,182 @@
+.pageContainer {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f6fb;
+  width: 100%;
+}
+
+.mainContent {
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 4vw;
+  box-sizing: border-box;
+}
+
+.cardContainer {
+  width: 100%;
+  max-width: 900px; /* Puedes ajustar el ancho para tablas */
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 32px rgba(108, 99, 255, 0.13);
+  padding: 40px 6vw 32px 6vw;
+  margin: 0 auto;
+  color: black;
+}
+
+.pageTitle {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #6c63ff;
+  font-weight: 700;
+}
+
+.addButton {
+  margin-bottom: 20px;
+  padding: 10px 15px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.loadingMessage,
+.errorMessage,
+.noProfessionalsMessage {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.errorMessage {
+  color: red;
+}
+
+.professionalTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.professionalTable th,
+.professionalTable td {
+  border-bottom: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+.professionalTable th:last-child,
+.professionalTable td:last-child {
+  text-align: center;
+}
+
+.actionButton {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.editButton {
+  margin-right: 10px;
+  background-color: #ffc107;
+  color: white;
+}
+
+.deleteButton {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* Styles for the Add/Edit Form */
+.formContainer {
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.formContainer h3 {
+  text-align: center;
+  color: #6c63ff;
+  margin-bottom: 20px;
+}
+
+.formGroup {
+  margin-bottom: 15px;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+.formGroup input,
+.formGroup select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.formActions button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.formActions .addButton {
+  background-color: #28a745;
+  color: white;
+}
+
+.formActions .deleteButton {
+  background-color: #dc3545;
+  color: white;
+  margin-left: 10px;
+}
+
+/* Styles for the Search Bar */
+.searchContainer {
+  margin-bottom: 20px;
+}
+
+.searchContainer label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+.searchContainer input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+/* Styles for the View Schedule Button */
+.viewScheduleButton {
+    background-color: #007bff; /* Bootstrap primary blue */
+    color: white;
+    margin-left: 10px;
+    text-decoration: none; /* Remove underline from link */
+    display: inline-block; /* Ensure padding and margin work */
+    padding: 5px 10px;
+    border-radius: 3px;
+} 

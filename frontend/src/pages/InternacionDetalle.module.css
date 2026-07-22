@@ -1,0 +1,284 @@
+.container {
+    display: flex;
+    background-color: #f4f6fb;
+    height: 100vh; /* Cambiado de min-height para fijar la altura */
+    overflow: hidden; /* Evita que el contenedor principal se desborde */
+}
+
+.mainContent {
+    flex-grow: 1;
+    padding: 2rem;
+    margin-left: 240px; /* Ancho del sidebar */
+    overflow-y: auto; /* ¡Esta es la clave! Permite el scroll vertical */
+}
+
+.backButton {
+    background: none;
+    border: 1px solid #ddd;
+    color: #555;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.backButton:hover {
+    background-color: #e9ecef;
+}
+
+.infoBox {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+.infoBox h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: #333;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 1rem;
+}
+
+.infoGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.infoGrid p {
+    margin: 0;
+    color: #555;
+}
+
+.infoGrid .fullWidth {
+    grid-column: 1 / -1;
+}
+
+.evolucionesSection {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.evolucionesSection h3 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.evolucionForm {
+    margin-bottom: 2rem;
+}
+
+.evolucionForm textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    resize: vertical;
+    margin-bottom: 1rem;
+}
+
+.evolucionForm button {
+    background-color: #6c63ff;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    float: right;
+}
+
+.evolucionForm button:disabled {
+    background-color: #c5c3ff;
+    cursor: not-allowed;
+}
+
+.evolucionesList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.evolucionCard {
+    border: 1px solid #e9ecef;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background-color: #fafafa;
+}
+
+.evolucionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.evolucionHeader strong {
+    color: #333;
+}
+
+.evolucionHeader span {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.evolucionCard p {
+    margin: 0;
+    white-space: pre-wrap; /* Respeta saltos de línea y espacios */
+    line-height: 1.6;
+}
+
+.errorMsg {
+    color: #d32f2f;
+    font-weight: bold;
+    margin-top: 1rem;
+    display: block;
+    width: 100%;
+    clear: both;
+} 
+
+.headerButtons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.actionButtons {
+    display: flex;
+    gap: 1rem;
+}
+
+.obitoButton {
+    background-color: #343a40;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.obitoButton:hover {
+    background-color: #23272b;
+}
+
+.dischargeButton {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.dischargeButton:hover {
+    background-color: #c82333;
+}
+
+/* Estilos del Modal de Alta */
+
+.modalContent h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+.modalContent p {
+    margin: 1rem 0;
+    color: #555;
+    line-height: 1.5;
+}
+
+.modalTextarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    resize: vertical;
+    margin-bottom: 1rem;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.confirmBtn, .cancelBtn {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.confirmBtn {
+    background-color: #dc3545;
+    color: white;
+}
+.confirmBtn:hover {
+    background-color: #c82333;
+}
+.confirmBtn:disabled {
+    background-color: #f1b0b7;
+    cursor: not-allowed;
+}
+
+
+.cancelBtn {
+    background-color: #f1f3f5;
+    color: #555;
+    border: 1px solid #ddd;
+}
+.cancelBtn:hover {
+    background-color: #e9ecef;
+}
+
+.confirmObitoBtn {
+    background-color: #343a40;
+    color: white;
+}
+.confirmObitoBtn:hover {
+    background-color: #23272b;
+}
+.confirmObitoBtn:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+
+.errorMsgModal {
+    color: #d32f2f;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-align: left;
+} 
+
+/* Estilo para la celda de estado "Obito" en el historial */
+.estadoObito {
+    font-weight: bold;
+    color: #dc3545;
+} 

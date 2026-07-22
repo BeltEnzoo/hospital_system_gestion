@@ -1,0 +1,4 @@
+# Ignorar archivos subidos por usuarios
+# Mantener la carpeta pero no los archivos
+*
+!.gitignore 
