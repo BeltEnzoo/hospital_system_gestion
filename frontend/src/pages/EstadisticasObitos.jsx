@@ -1,6 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import SidebarEstadistica from '../components/SidebarEstadistica';
-import styles from './DashboardMaternidad.module.css';
+import AppShell, { appLayout as layout } from '../components/layout/AppShell';
+import { PageHeader, Card, StatCard, Badge, LoadingSpinner, EmptyState } from '../components/ui';
+import DateRangeFilters from '../components/estadistica/DateRangeFilters';
+
+const moduloBadgeVariant = {
+  internacion: 'info',
+  uti: 'error',
+  guardia: 'warning',
+  maternidad: 'default',
+};
 
 const EstadisticasObitos = () => {
   const [loading, setLoading] = useState(true);
@@ -95,204 +104,94 @@ const EstadisticasObitos = () => {
     });
   };
 
-  const getModuloColor = (modulo) => {
-    const colores = {
-      internacion: '#3498db',
-      uti: '#e74c3c',
-      guardia: '#f39c12',
-      maternidad: '#e91e63',
-    };
-    return colores[modulo] || '#95a5a6';
-  };
-
   return (
-    <div style={{ display: 'flex', minHeight: '100vh' }}>
-      <SidebarEstadistica />
-      <div className={styles.container} style={{ flex: 1, padding: '30px', background: 'linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)' }}>
-        <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-          <div style={{ marginBottom: '30px' }}>
-            <h1 style={{ color: 'white', fontSize: '2.5rem', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '15px' }}>
-              ⚠️ Estadísticas de Óbitos
-            </h1>
-            <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '1.1rem' }}>
-              Registro y análisis de fallecimientos en el hospital
-            </p>
-          </div>
+    <AppShell sidebar={<SidebarEstadistica />}>
+      <div className={layout.container}>
+        <PageHeader
+          title="Estadísticas de Óbitos"
+          subtitle="Registro y análisis de fallecimientos en el hospital"
+        />
 
-          {/* Filtros */}
-          <div style={{ background: 'rgba(255,255,255,0.95)', padding: '25px', borderRadius: '15px', marginBottom: '30px', boxShadow: '0 8px 25px rgba(0,0,0,0.1)' }}>
-            <h3 style={{ marginBottom: '20px', color: '#2c3e50' }}>Filtros</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '15px', marginBottom: '15px' }}>
-              <div>
-                <label style={{ display: 'block', marginBottom: '5px', color: '#555', fontWeight: '500' }}>
-                  Fecha Desde:
-                </label>
-                <input
-                  type="date"
-                  name="fecha_desde"
-                  value={filtros.fecha_desde}
-                  onChange={handleFiltroChange}
-                  style={{ width: '100%', padding: '10px', border: '1px solid #ddd', borderRadius: '8px', fontSize: '1rem' }}
-                />
-              </div>
-              <div>
-                <label style={{ display: 'block', marginBottom: '5px', color: '#555', fontWeight: '500' }}>
-                  Fecha Hasta:
-                </label>
-                <input
-                  type="date"
-                  name="fecha_hasta"
-                  value={filtros.fecha_hasta}
-                  onChange={handleFiltroChange}
-                  style={{ width: '100%', padding: '10px', border: '1px solid #ddd', borderRadius: '8px', fontSize: '1rem' }}
-                />
-              </div>
-              <div>
-                <label style={{ display: 'block', marginBottom: '5px', color: '#555', fontWeight: '500' }}>
-                  Módulo:
-                </label>
-                <select
-                  name="modulo"
-                  value={filtros.modulo}
-                  onChange={handleFiltroChange}
-                  style={{ width: '100%', padding: '10px', border: '1px solid #ddd', borderRadius: '8px', fontSize: '1rem' }}
-                >
-                  <option value="todos">Todos</option>
-                  <option value="internacion">Internación</option>
-                  <option value="uti">UTI</option>
-                  <option value="guardia">Guardia</option>
-                  <option value="maternidad">Maternidad</option>
-                </select>
-              </div>
-            </div>
-            <button
-              onClick={limpiarFiltros}
-              style={{
-                padding: '10px 20px',
-                background: '#95a5a6',
-                color: 'white',
-                border: 'none',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                fontSize: '1rem',
-                fontWeight: '500',
-              }}
+        <DateRangeFilters
+          filtros={filtros}
+          onChange={handleFiltroChange}
+          onClear={limpiarFiltros}
+        >
+          <div className={layout.formGroup} style={{ marginBottom: 0 }}>
+            <label htmlFor="modulo">Módulo</label>
+            <select
+              id="modulo"
+              name="modulo"
+              value={filtros.modulo}
+              onChange={handleFiltroChange}
+              className={layout.filterSelect}
             >
-              Limpiar filtros
-            </button>
+              <option value="todos">Todos</option>
+              <option value="internacion">Internación</option>
+              <option value="uti">UTI</option>
+              <option value="guardia">Guardia</option>
+              <option value="maternidad">Maternidad</option>
+            </select>
           </div>
+        </DateRangeFilters>
 
-          {error && (
-            <div style={{ background: '#e74c3c', color: 'white', padding: '15px', borderRadius: '10px', marginBottom: '20px' }}>
-              {error}
+        {error && <p className={layout.errorMessage}>{error}</p>}
+
+        {loading ? (
+          <LoadingSpinner message="Cargando datos..." />
+        ) : (
+          <>
+            <div className={layout.statsGrid}>
+              <StatCard icon="⚠️" value={datos.total} label="Total de Óbitos" />
+              <StatCard icon="🏥" value={datos.internacion} label="Óbitos en Internación" />
+              <StatCard icon="💉" value={datos.uti} label="Óbitos en UTI" />
+              <StatCard icon="🚑" value={datos.guardia} label="Óbitos en Guardia" />
+              <StatCard icon="👶" value={datos.maternidad} label="Óbitos en Maternidad" />
             </div>
-          )}
 
-          {loading ? (
-            <div style={{ textAlign: 'center', padding: '50px', color: 'white' }}>
-              <div style={{ fontSize: '2rem' }}>⏳</div>
-              <p>Cargando datos...</p>
-            </div>
-          ) : (
-            <>
-              {/* Cards de estadísticas */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px', marginBottom: '30px' }}>
-                <div className={styles.estadisticaCardStats}>
-                  <div className={styles.estadisticaIconStats}>⚠️</div>
-                  <div className={styles.estadisticaContent}>
-                    <h3>{datos.total}</h3>
-                    <p>Total de Óbitos</p>
-                  </div>
-                </div>
-
-                <div className={styles.estadisticaCardStats}>
-                  <div className={styles.estadisticaIconStats} style={{ background: 'linear-gradient(135deg, #3498db, #2980b9)' }}>🏥</div>
-                  <div className={styles.estadisticaContent}>
-                    <h3>{datos.internacion}</h3>
-                    <p>Óbitos en Internación</p>
-                  </div>
-                </div>
-
-                <div className={styles.estadisticaCardStats}>
-                  <div className={styles.estadisticaIconStats} style={{ background: 'linear-gradient(135deg, #e74c3c, #c0392b)' }}>💉</div>
-                  <div className={styles.estadisticaContent}>
-                    <h3>{datos.uti}</h3>
-                    <p>Óbitos en UTI</p>
-                  </div>
-                </div>
-
-                <div className={styles.estadisticaCardStats}>
-                  <div className={styles.estadisticaIconStats} style={{ background: 'linear-gradient(135deg, #f39c12, #e67e22)' }}>🚑</div>
-                  <div className={styles.estadisticaContent}>
-                    <h3>{datos.guardia}</h3>
-                    <p>Óbitos en Guardia</p>
-                  </div>
-                </div>
-
-                <div className={styles.estadisticaCardStats}>
-                  <div className={styles.estadisticaIconStats} style={{ background: 'linear-gradient(135deg, #e91e63, #c2185b)' }}>👶</div>
-                  <div className={styles.estadisticaContent}>
-                    <h3>{datos.maternidad}</h3>
-                    <p>Óbitos en Maternidad</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Tabla de detalles */}
-              <div style={{ background: 'rgba(255,255,255,0.95)', padding: '25px', borderRadius: '15px', boxShadow: '0 8px 25px rgba(0,0,0,0.1)' }}>
-                <h3 style={{ marginBottom: '20px', color: '#2c3e50' }}>Detalle de Óbitos</h3>
-                {detalles.length === 0 ? (
-                  <p style={{ textAlign: 'center', padding: '40px', color: '#7f8c8d' }}>No se encontraron registros de óbitos para los filtros seleccionados.</p>
-                ) : (
-                  <div style={{ overflowX: 'auto' }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                      <thead>
-                        <tr style={{ background: '#ecf0f1', borderBottom: '2px solid #bdc3c7' }}>
-                          <th style={{ padding: '12px', textAlign: 'left', color: '#2c3e50', fontWeight: '600' }}>Fecha</th>
-                          <th style={{ padding: '12px', textAlign: 'left', color: '#2c3e50', fontWeight: '600' }}>Paciente</th>
-                          <th style={{ padding: '12px', textAlign: 'left', color: '#2c3e50', fontWeight: '600' }}>DNI</th>
-                          <th style={{ padding: '12px', textAlign: 'left', color: '#2c3e50', fontWeight: '600' }}>Módulo</th>
-                          <th style={{ padding: '12px', textAlign: 'left', color: '#2c3e50', fontWeight: '600' }}>Detalle</th>
+            <Card title="Detalle">
+              {detalles.length === 0 ? (
+                <EmptyState
+                  icon="📋"
+                  title="Sin registros"
+                  message="No se encontraron registros de óbitos para los filtros seleccionados."
+                />
+              ) : (
+                <div className={layout.tableContainer}>
+                  <table className={layout.table}>
+                    <thead>
+                      <tr>
+                        <th>Fecha</th>
+                        <th>Paciente</th>
+                        <th>DNI</th>
+                        <th>Módulo</th>
+                        <th>Detalle</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {detalles.map((obito, index) => (
+                        <tr key={index}>
+                          <td>{formatearFecha(obito.fecha)}</td>
+                          <td>{obito.paciente_nombre || 'N/A'}</td>
+                          <td>{obito.paciente_dni || 'N/A'}</td>
+                          <td>
+                            <Badge variant={moduloBadgeVariant[obito.modulo] || 'default'}>
+                              {obito.modulo}
+                            </Badge>
+                          </td>
+                          <td>{obito.detalle || '-'}</td>
                         </tr>
-                      </thead>
-                      <tbody>
-                        {detalles.map((obito, index) => (
-                          <tr key={index} style={{ borderBottom: '1px solid #ecf0f1' }}>
-                            <td style={{ padding: '12px', color: '#34495e' }}>{formatearFecha(obito.fecha)}</td>
-                            <td style={{ padding: '12px', color: '#34495e', fontWeight: '500' }}>{obito.paciente_nombre || 'N/A'}</td>
-                            <td style={{ padding: '12px', color: '#34495e' }}>{obito.paciente_dni || 'N/A'}</td>
-                            <td style={{ padding: '12px' }}>
-                              <span
-                                style={{
-                                  padding: '5px 12px',
-                                  borderRadius: '20px',
-                                  color: 'white',
-                                  background: getModuloColor(obito.modulo),
-                                  fontSize: '0.85rem',
-                                  fontWeight: '500',
-                                  textTransform: 'capitalize',
-                                }}
-                              >
-                                {obito.modulo}
-                              </span>
-                            </td>
-                            <td style={{ padding: '12px', color: '#7f8c8d', fontSize: '0.9rem' }}>{obito.detalle || '-'}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </div>
-            </>
-          )}
-        </div>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </Card>
+          </>
+        )}
       </div>
-    </div>
+    </AppShell>
   );
 };
 
 export default EstadisticasObitos;
-
-
-

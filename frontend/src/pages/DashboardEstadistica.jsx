@@ -1,6 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import SidebarEstadistica from '../components/SidebarEstadistica';
-import styles from './DashboardMaternidad.module.css';
+import AppShell, { appLayout as layout } from '../components/layout/AppShell';
+import { PageHeader, StatCard, Button, LoadingSpinner } from '../components/ui';
+
+const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 
 const DashboardEstadistica = () => {
   const [loading, setLoading] = useState(true);
@@ -15,54 +18,32 @@ const DashboardEstadistica = () => {
     turnosMedicosHoy: 0,
   });
 
-  useEffect(() => {
-    cargarDatos();
-  }, []);
-
-  const cargarDatos = async () => {
+  const cargarDatos = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
       const token = localStorage.getItem('token');
-
-      // Partos activos (maternidad) para contar los de hoy
-      const partosResp = await fetch('/api/maternidad/partos/activos', {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
-      // Internaciones pediátricas activas
-      const pedResp = await fetch('/api/maternidad/internaciones-pediatricas/activas', {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
-      const API = import.meta.env.VITE_API_URL || `${import.meta.env.VITE_API_URL}`;
-
-      // Internaciones generales activas
-      const intResp = await fetch(`${API}/internaciones?estado=Activa`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
-      // Estadísticas de guardia (ingresos)
-      const guardiaResp = await fetch('/api/enfermeria-guardia/estadisticas', {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
-      // Pacientes UTI activos
-      const utiResp = await fetch(`${API}/ingreso-uti/pacientes-activos`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
+      const headers = { Authorization: `Bearer ${token}` };
       const hoy = new Date().toISOString().split('T')[0];
 
-      // Cirugías de hoy (todas las cirugías con fecha_programada = hoy)
-      const cirugiasResp = await fetch(`${API}/cirugias?fecha=${hoy}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const [
+        partosResp,
+        pedResp,
+        intResp,
+        guardiaResp,
+        utiResp,
+        cirugiasResp,
+        turnosResp,
+      ] = await Promise.all([
+        fetch(`${API}/maternidad/partos/activos`, { headers }),
+        fetch(`${API}/maternidad/internaciones-pediatricas/activas`, { headers }),
+        fetch(`${API}/internaciones?estado=Activa`, { headers }),
+        fetch(`${API}/enfermeria-guardia/estadisticas`, { headers }),
+        fetch(`${API}/ingreso-uti/pacientes-activos`, { headers }),
+        fetch(`${API}/cirugias?fecha=${hoy}`, { headers }),
+        fetch(`${API}/turnos/admin?fecha=${hoy}`, { headers }),
+      ]);
 
-      // Turnos médicos hoy (turnos de consultorios externos)
-      const turnosResp = await fetch(`${API}/turnos/admin?fecha=${hoy}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
       let partosHoy = 0;
       let internacionesPediaActivas = 0;
       let internacionesGeneralesActivas = 0;
@@ -87,7 +68,7 @@ const DashboardEstadistica = () => {
 
       if (intResp.ok) {
         const data = await intResp.json();
-        internacionesGeneralesActivas = data.length || 0;
+        internacionesGeneralesActivas = Array.isArray(data) ? data.length : 0;
       }
 
       if (guardiaResp.ok) {
@@ -102,13 +83,11 @@ const DashboardEstadistica = () => {
 
       if (cirugiasResp.ok) {
         const data = await cirugiasResp.json();
-        // Si se quisiera, podríamos filtrar por estado <> 'cancelada', pero por ahora contamos todas
         cirugiasHoy = Array.isArray(data) ? data.length : 0;
       }
 
       if (turnosResp.ok) {
         const data = await turnosResp.json();
-        // Contamos todos los turnos del día independientemente del estado
         turnosMedicosHoy = Array.isArray(data) ? data.length : 0;
       }
 
@@ -127,104 +106,51 @@ const DashboardEstadistica = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  if (loading) {
-    return (
-      <div style={{ display: 'flex' }}>
-        <SidebarEstadistica />
-        <div
-          className={styles.container}
-          style={{ background: 'linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)' }}
-        >
-          <div className={styles.loading}>
-            <div className={styles.spinner}></div>
-            <p>Cargando dashboard de estadísticas...</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  useEffect(() => {
+    cargarDatos();
+  }, [cargarDatos]);
 
   return (
-    <div style={{ display: 'flex' }}>
-      <SidebarEstadistica />
-      <main
-        className={styles.container}
-        style={{ background: 'linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)' }}
-      >
-        <div className={styles.header}>
-          <div className={styles.headerContent}>
-            <h1>📊 Dashboard de Estadísticas</h1>
-            <p>Visión general rápida del estado del hospital.</p>
-          </div>
-        </div>
+    <AppShell sidebar={<SidebarEstadistica />}>
+      <div className={layout.container}>
+        <PageHeader
+          title="Dashboard de Estadísticas"
+          subtitle="Visión general rápida del estado del hospital"
+          actions={
+            <Button type="button" variant="secondary" onClick={cargarDatos} disabled={loading}>
+              Actualizar
+            </Button>
+          }
+        />
 
-        <div className={styles.estadisticasGrid}>
-          <div className={styles.estadisticaCardStats}>
-            <div className={styles.estadisticaIconStats}>🤱</div>
-            <div className={styles.estadisticaContent}>
-              <h3>{kpi.partosHoy}</h3>
-              <p>Partos Hoy</p>
-            </div>
-          </div>
+        {error && <p className={layout.errorMessage}>{error}</p>}
 
-          <div className={styles.estadisticaCardStats}>
-            <div className={styles.estadisticaIconStats}>👶</div>
-            <div className={styles.estadisticaContent}>
-              <h3>{kpi.internacionesPediaActivas}</h3>
-              <p>Internaciones Pediátricas Activas</p>
-            </div>
+        {loading ? (
+          <LoadingSpinner message="Cargando dashboard de estadísticas..." />
+        ) : (
+          <div className={layout.statsGrid}>
+            <StatCard icon="🤱" value={kpi.partosHoy} label="Partos hoy" />
+            <StatCard
+              icon="👶"
+              value={kpi.internacionesPediaActivas}
+              label="Internaciones pediátricas activas"
+            />
+            <StatCard
+              icon="🏥"
+              value={kpi.internacionesGeneralesActivas}
+              label="Internaciones generales activas"
+            />
+            <StatCard icon="🚑" value={kpi.ingresosGuardiaHoy} label="Ingresos por guardia hoy" />
+            <StatCard icon="🧪" value={kpi.pacientesUtiHoy} label="Pacientes en UTI hoy" />
+            <StatCard icon="🩺" value={kpi.turnosMedicosHoy} label="Turnos médicos hoy" />
+            <StatCard icon="🔪" value={kpi.cirugiasHoy} label="Cirugías hoy" />
           </div>
-
-          <div className={styles.estadisticaCardStats}>
-            <div className={styles.estadisticaIconStats}>🏥</div>
-            <div className={styles.estadisticaContent}>
-              <h3>{kpi.internacionesGeneralesActivas}</h3>
-              <p>Internaciones Generales Activas</p>
-            </div>
-          </div>
-
-          <div className={styles.estadisticaCardStats}>
-            <div className={styles.estadisticaIconStats}>🚑</div>
-            <div className={styles.estadisticaContent}>
-              <h3>{kpi.ingresosGuardiaHoy}</h3>
-              <p>Ingresos por Guardia Hoy</p>
-            </div>
-          </div>
-
-          <div className={styles.estadisticaCardStats}>
-            <div className={styles.estadisticaIconStats}>🧪</div>
-            <div className={styles.estadisticaContent}>
-              <h3>{kpi.pacientesUtiHoy}</h3>
-              <p>Pacientes en UTI Hoy</p>
-            </div>
-          </div>
-
-          <div className={styles.estadisticaCardStats}>
-            <div className={styles.estadisticaIconStats}>🩺</div>
-            <div className={styles.estadisticaContent}>
-              <h3>{kpi.turnosMedicosHoy}</h3>
-              <p>Turnos Médicos Hoy</p>
-            </div>
-          </div>
-
-          <div className={styles.estadisticaCardStats}>
-            <div className={styles.estadisticaIconStats}>🔪</div>
-            <div className={styles.estadisticaContent}>
-              <h3>{kpi.cirugiasHoy}</h3>
-              <p>Cirugías Hoy</p>
-            </div>
-          </div>
-        </div>
-
-        {error && <div className={styles.alertError}>{error}</div>}
-      </main>
-    </div>
+        )}
+      </div>
+    </AppShell>
   );
 };
 
 export default DashboardEstadistica;
-
-
-

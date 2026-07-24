@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import SidebarEstadistica from '../components/SidebarEstadistica';
-import styles from './DashboardMaternidad.module.css';
+import AppShell, { appLayout as layout } from '../components/layout/AppShell';
+import { PageHeader, StatCard, LoadingSpinner } from '../components/ui';
+import DateRangeFilters from '../components/estadistica/DateRangeFilters';
 
 const EstadisticasVacunacion = () => {
   const [loading, setLoading] = useState(true);
@@ -83,131 +85,34 @@ const EstadisticasVacunacion = () => {
   };
 
   return (
-    <div style={{ display: 'flex' }}>
-      <SidebarEstadistica />
-      <main
-        className={styles.container}
-        style={{ background: 'linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)' }}
-      >
-        <div className={styles.header}>
-          <div className={styles.headerContent}>
-            <h1>💉 Estadísticas de Vacunación</h1>
-            <p>Análisis de vacunaciones realizadas en el hospital.</p>
-          </div>
-        </div>
+    <AppShell sidebar={<SidebarEstadistica />}>
+      <div className={layout.container}>
+        <PageHeader
+          title="Estadísticas de Vacunación"
+          subtitle="Análisis de vacunaciones realizadas en el hospital."
+        />
 
-        {/* Filtros */}
-        <div
-          style={{
-            background: 'rgba(255, 255, 255, 0.95)',
-            borderRadius: '15px',
-            padding: '20px',
-            marginBottom: '25px',
-            border: '1px solid rgba(255, 255, 255, 0.2)',
-          }}
-        >
-          <h3 style={{ marginTop: 0, marginBottom: '15px', color: '#2c3e50' }}>Filtros</h3>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '15px',
-            }}
-          >
-            <div>
-              <label style={{ display: 'block', marginBottom: 5, fontWeight: 600 }}>
-                Fecha Desde:
-              </label>
-              <input
-                type="date"
-                name="fecha_desde"
-                value={filtros.fecha_desde}
-                onChange={handleFiltroChange}
-                style={{ width: '100%', padding: 8, borderRadius: 8, border: '1px solid #ddd' }}
-              />
-            </div>
-            <div>
-              <label style={{ display: 'block', marginBottom: 5, fontWeight: 600 }}>
-                Fecha Hasta:
-              </label>
-              <input
-                type="date"
-                name="fecha_hasta"
-                value={filtros.fecha_hasta}
-                onChange={handleFiltroChange}
-                style={{ width: '100%', padding: 8, borderRadius: 8, border: '1px solid #ddd' }}
-              />
-            </div>
-            <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-              <button
-                type="button"
-                onClick={limpiarFiltros}
-                style={{
-                  padding: '10px 20px',
-                  borderRadius: 20,
-                  border: 'none',
-                  background: '#95a5a6',
-                  color: 'white',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                }}
-              >
-                Limpiar filtros
-              </button>
-            </div>
-          </div>
-        </div>
+        <DateRangeFilters
+          filtros={filtros}
+          onChange={handleFiltroChange}
+          onClear={limpiarFiltros}
+        />
+
+        {error && <p className={layout.errorMessage}>{error}</p>}
 
         {loading ? (
-          <div className={styles.loading}>
-            <div className={styles.spinner}></div>
-            <p>Cargando estadísticas de vacunación...</p>
-          </div>
+          <LoadingSpinner message="Cargando estadísticas de vacunación..." />
         ) : (
-          <>
-            {error && <div className={styles.alertError}>{error}</div>}
-
-            {/* KPIs */}
-            <div className={styles.estadisticasGrid}>
-              <div className={styles.estadisticaCardStats}>
-                <div className={styles.estadisticaIconStats}>💉</div>
-                <div className={styles.estadisticaContent}>
-                  <h3>{datos.total}</h3>
-                  <p>Total Vacunaciones</p>
-                </div>
-              </div>
-
-              <div className={styles.estadisticaCardStats}>
-                <div className={styles.estadisticaIconStats}>📅</div>
-                <div className={styles.estadisticaContent}>
-                  <h3>{datos.aplicadasHoy}</h3>
-                  <p>Vacunaciones Hoy</p>
-                </div>
-              </div>
-
-              <div className={styles.estadisticaCardStats}>
-                <div className={styles.estadisticaIconStats}>⏳</div>
-                <div className={styles.estadisticaContent}>
-                  <h3>{datos.pendientes}</h3>
-                  <p>Pendientes</p>
-                </div>
-              </div>
-
-              <div className={styles.estadisticaCardStats}>
-                <div className={styles.estadisticaIconStats}>⚠️</div>
-                <div className={styles.estadisticaContent}>
-                  <h3>{datos.stockBajo}</h3>
-                  <p>Stock Bajo</p>
-                </div>
-              </div>
-            </div>
-          </>
+          <div className={layout.statsGrid}>
+            <StatCard icon="💉" value={datos.total} label="Total Vacunaciones" />
+            <StatCard icon="📅" value={datos.aplicadasHoy} label="Vacunaciones Hoy" />
+            <StatCard icon="⏳" value={datos.pendientes} label="Pendientes" />
+            <StatCard icon="⚠️" value={datos.stockBajo} label="Stock Bajo" />
+          </div>
         )}
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 };
 
 export default EstadisticasVacunacion;
-
-

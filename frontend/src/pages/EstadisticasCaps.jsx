@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import SidebarEstadistica from '../components/SidebarEstadistica';
-import styles from './DashboardMaternidad.module.css';
+import AppShell, { appLayout as layout } from '../components/layout/AppShell';
+import { PageHeader, StatCard, LoadingSpinner } from '../components/ui';
+import DateRangeFilters from '../components/estadistica/DateRangeFilters';
 
 const EstadisticasCaps = () => {
   const [loading, setLoading] = useState(true);
@@ -42,7 +44,7 @@ const EstadisticasCaps = () => {
       if (capsResp.ok) {
         const data = await capsResp.json();
         const caps = data.data || [];
-        
+
         totalCaps = caps.length;
         capsActivos = caps.filter((cap) => cap.estado === 'activo').length;
         totalEspecialidades = caps.reduce((sum, cap) => sum + (cap.total_especialidades || 0), 0);
@@ -79,131 +81,34 @@ const EstadisticasCaps = () => {
   };
 
   return (
-    <div style={{ display: 'flex' }}>
-      <SidebarEstadistica />
-      <main
-        className={styles.container}
-        style={{ background: 'linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)' }}
-      >
-        <div className={styles.header}>
-          <div className={styles.headerContent}>
-            <h1>🏡 Estadísticas de CAPS</h1>
-            <p>Análisis de consultas y atención en Centros de Atención Primaria de la Salud.</p>
-          </div>
-        </div>
+    <AppShell sidebar={<SidebarEstadistica />}>
+      <div className={layout.container}>
+        <PageHeader
+          title="Estadísticas de CAPS"
+          subtitle="Análisis de consultas y atención en Centros de Atención Primaria de la Salud."
+        />
 
-        {/* Filtros */}
-        <div
-          style={{
-            background: 'rgba(255, 255, 255, 0.95)',
-            borderRadius: '15px',
-            padding: '20px',
-            marginBottom: '25px',
-            border: '1px solid rgba(255, 255, 255, 0.2)',
-          }}
-        >
-          <h3 style={{ marginTop: 0, marginBottom: '15px', color: '#2c3e50' }}>Filtros</h3>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '15px',
-            }}
-          >
-            <div>
-              <label style={{ display: 'block', marginBottom: 5, fontWeight: 600 }}>
-                Fecha Desde:
-              </label>
-              <input
-                type="date"
-                name="fecha_desde"
-                value={filtros.fecha_desde}
-                onChange={handleFiltroChange}
-                style={{ width: '100%', padding: 8, borderRadius: 8, border: '1px solid #ddd' }}
-              />
-            </div>
-            <div>
-              <label style={{ display: 'block', marginBottom: 5, fontWeight: 600 }}>
-                Fecha Hasta:
-              </label>
-              <input
-                type="date"
-                name="fecha_hasta"
-                value={filtros.fecha_hasta}
-                onChange={handleFiltroChange}
-                style={{ width: '100%', padding: 8, borderRadius: 8, border: '1px solid #ddd' }}
-              />
-            </div>
-            <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-              <button
-                type="button"
-                onClick={limpiarFiltros}
-                style={{
-                  padding: '10px 20px',
-                  borderRadius: 20,
-                  border: 'none',
-                  background: '#95a5a6',
-                  color: 'white',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                }}
-              >
-                Limpiar filtros
-              </button>
-            </div>
-          </div>
-        </div>
+        <DateRangeFilters
+          filtros={filtros}
+          onChange={handleFiltroChange}
+          onClear={limpiarFiltros}
+        />
+
+        {error && <p className={layout.errorMessage}>{error}</p>}
 
         {loading ? (
-          <div className={styles.loading}>
-            <div className={styles.spinner}></div>
-            <p>Cargando estadísticas de CAPS...</p>
-          </div>
+          <LoadingSpinner message="Cargando estadísticas de CAPS..." />
         ) : (
-          <>
-            {error && <div className={styles.alertError}>{error}</div>}
-
-            {/* KPIs */}
-            <div className={styles.estadisticasGrid}>
-              <div className={styles.estadisticaCardStats}>
-                <div className={styles.estadisticaIconStats}>🏡</div>
-                <div className={styles.estadisticaContent}>
-                  <h3>{datos.totalCaps}</h3>
-                  <p>Total CAPS</p>
-                </div>
-              </div>
-
-              <div className={styles.estadisticaCardStats}>
-                <div className={styles.estadisticaIconStats}>✅</div>
-                <div className={styles.estadisticaContent}>
-                  <h3>{datos.capsActivos}</h3>
-                  <p>CAPS Activos</p>
-                </div>
-              </div>
-
-              <div className={styles.estadisticaCardStats}>
-                <div className={styles.estadisticaIconStats}>🩺</div>
-                <div className={styles.estadisticaContent}>
-                  <h3>{datos.totalEspecialidades}</h3>
-                  <p>Total Especialidades</p>
-                </div>
-              </div>
-
-              <div className={styles.estadisticaCardStats}>
-                <div className={styles.estadisticaIconStats}>👨‍⚕️</div>
-                <div className={styles.estadisticaContent}>
-                  <h3>{datos.totalProfesionales}</h3>
-                  <p>Total Profesionales</p>
-                </div>
-              </div>
-            </div>
-          </>
+          <div className={layout.statsGrid}>
+            <StatCard icon="🏡" value={datos.totalCaps} label="Total CAPS" />
+            <StatCard icon="✅" value={datos.capsActivos} label="CAPS Activos" />
+            <StatCard icon="🩺" value={datos.totalEspecialidades} label="Total Especialidades" />
+            <StatCard icon="👨‍⚕️" value={datos.totalProfesionales} label="Total Profesionales" />
+          </div>
         )}
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 };
 
 export default EstadisticasCaps;
-
-
